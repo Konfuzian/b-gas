@@ -1,0 +1,144 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+
+const { legal, contact, business } = site;
+const { address } = contact;
+---
+
+<Layout title={`Datenschutz - ${business.name}`} description={`Datenschutzerklärung der ${legal.companyName}`}>
+  <Header />
+  <main class="py-16 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-3xl md:text-4xl font-bold mb-8" style={`color: var(--color-text); font-family: var(--font-heading);`}>
+        Datenschutzerklärung
+      </h1>
+
+      <div class="prose max-w-none space-y-6" style="color: var(--color-text);">
+        <section>
+          <h2 class="text-xl font-semibold mb-3" style="font-family: var(--font-heading);">
+            1. Verantwortlicher
+          </h2>
+          <p>
+            Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO):
+          </p>
+          <p class="mt-2">
+            <strong>{legal.companyName}</strong><br />
+            {legal.owner}<br />
+            {address.street}<br />
+            {address.zip} {address.city}<br />
+            {address.country}
+          </p>
+          <p class="mt-2">
+            Telefon: {contact.phone}<br />
+            E-Mail: <a href={`mailto:${contact.email}`} class="underline" style="color: var(--color-primary);">{contact.email}</a>
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold mb-3" style="font-family: var(--font-heading);">
+            2. Erhobene Daten
+          </h2>
+          <h3 class="text-lg font-medium mb-2">2.1 Server-Logfiles</h3>
+          <p>
+            Der Provider der Seiten erhebt und speichert automatisch Informationen in sogenannten Server-Log-Dateien,
+            die Ihr Browser automatisch an uns übermittelt. Dies sind:
+          </p>
+          <ul class="list-disc ml-6 mt-2 space-y-1">
+            <li>Browsertyp und Browserversion</li>
+            <li>Verwendetes Betriebssystem</li>
+            <li>Referrer URL</li>
+            <li>Hostname des zugreifenden Rechners</li>
+            <li>Uhrzeit der Serveranfrage</li>
+            <li>IP-Adresse</li>
+          </ul>
+          <p class="mt-2">
+            Diese Daten sind nicht bestimmten Personen zuordenbar. Eine Zusammenführung dieser Daten mit anderen
+            Datenquellen wird nicht vorgenommen. Die Erfassung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1
+            lit. f DSGVO (berechtigtes Interesse).
+          </p>
+
+          <h3 class="text-lg font-medium mb-2 mt-4">2.2 Kontaktformular</h3>
+          <p>
+            Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular
+            inklusive der von Ihnen dort angegebenen Kontaktdaten (Name, E-Mail-Adresse, Telefonnummer, Nachricht)
+            zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten
+            geben wir nicht ohne Ihre Einwilligung weiter.
+          </p>
+          <p class="mt-2">
+            Die Verarbeitung der in das Kontaktformular eingegebenen Daten erfolgt auf Grundlage von Art. 6 Abs. 1
+            lit. b DSGVO (Vertragsanbahnung) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse).
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold mb-3" style="font-family: var(--font-heading);">
+            3. Cookies
+          </h2>
+          <p>
+            Unsere Website verwendet Cookies. Bei Cookies handelt es sich um Textdateien, die im Internetbrowser
+            bzw. vom Internetbrowser auf dem Computersystem des Nutzers gespeichert werden.
+          </p>
+          <h3 class="text-lg font-medium mb-2 mt-4">3.1 Technisch notwendige Cookies</h3>
+          <p>
+            Wir verwenden technisch notwendige Cookies, um die Funktionalität unserer Website sicherzustellen.
+            Diese Cookies werden auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse) gesetzt.
+          </p>
+          <h3 class="text-lg font-medium mb-2 mt-4">3.2 Cookie-Einwilligung</h3>
+          <p>
+            Beim ersten Besuch unserer Website werden Sie gebeten, Ihre Einwilligung zur Verwendung von Cookies
+            zu erteilen. Ihre Auswahl wird in einem Cookie gespeichert. Sie können Ihre Einwilligung jederzeit
+            widerrufen, indem Sie die Cookies in Ihrem Browser löschen.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold mb-3" style="font-family: var(--font-heading);">
+            4. Rechte der Betroffenen
+          </h2>
+          <p>
+            Sie haben gegenüber uns folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:
+          </p>
+          <ul class="list-disc ml-6 mt-2 space-y-1">
+            <li><strong>Recht auf Auskunft</strong> (Art. 15 DSGVO) - Sie können Auskunft über Ihre von uns verarbeiteten personenbezogenen Daten verlangen.</li>
+            <li><strong>Recht auf Berichtigung</strong> (Art. 16 DSGVO) - Sie können die Berichtigung unrichtiger oder die Vervollständigung Ihrer bei uns gespeicherten personenbezogenen Daten verlangen.</li>
+            <li><strong>Recht auf Löschung</strong> (Art. 17 DSGVO) - Sie können die Löschung Ihrer bei uns gespeicherten personenbezogenen Daten verlangen, soweit nicht die Verarbeitung zur Ausübung des Rechts auf freie Meinungsäußerung und Information, zur Erfüllung einer rechtlichen Verpflichtung oder zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich ist.</li>
+            <li><strong>Recht auf Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO) - Sie können die Einschränkung der Verarbeitung Ihrer personenbezogenen Daten verlangen.</li>
+            <li><strong>Recht auf Datenübertragbarkeit</strong> (Art. 20 DSGVO) - Sie können verlangen, die Sie betreffenden personenbezogenen Daten in einem strukturierten, gängigen und maschinenlesbaren Format zu erhalten.</li>
+            <li><strong>Widerspruchsrecht</strong> (Art. 21 DSGVO) - Sie können jederzeit gegen die Verarbeitung Ihrer personenbezogenen Daten Widerspruch einlegen.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold mb-3" style="font-family: var(--font-heading);">
+            5. Beschwerderecht bei der Aufsichtsbehörde
+          </h2>
+          <p>
+            Sie haben das Recht, sich bei der zuständigen Aufsichtsbehörde zu beschweren, wenn Sie der Ansicht sind,
+            dass die Verarbeitung Ihrer personenbezogenen Daten nicht rechtmäßig erfolgt.
+          </p>
+          <p class="mt-2">
+            Zuständige Aufsichtsbehörde in Österreich:<br />
+            <strong>Österreichische Datenschutzbehörde</strong><br />
+            Barichgasse 40-42<br />
+            1030 Wien<br />
+            <a href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--color-primary);">www.dsb.gv.at</a>
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold mb-3" style="font-family: var(--font-heading);">
+            6. Kontakt zum Datenschutz
+          </h2>
+          <p>
+            Wenn Sie Fragen zum Datenschutz haben, schreiben Sie uns bitte eine E-Mail an:
+            <a href={`mailto:${contact.email}`} class="underline" style="color: var(--color-primary);">{contact.email}</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,49 @@
+---
+---
+
+<div id="cookie-consent" class="fixed bottom-0 left-0 right-0 z-50 hidden">
+  <div class="max-w-6xl mx-auto px-4 py-4">
+    <div class="rounded-xl shadow-lg border p-6 flex flex-col md:flex-row items-start md:items-center gap-4" style="background-color: var(--color-bg); border-color: #e2e8f0;">
+      <p class="text-sm flex-1" style="color: var(--color-text);">
+        Diese Website verwendet Cookies, um Ihnen die bestmögliche Nutzung unserer Website zu ermöglichen.
+        Weitere Informationen finden Sie in unserer
+        <a href="/datenschutz" class="underline hover:opacity-80" style="color: var(--color-primary);">Datenschutzerklärung</a>.
+      </p>
+      <div class="flex gap-3 shrink-0">
+        <button
+          id="cookie-accept-necessary"
+          class="px-4 py-2 text-sm rounded-lg border font-medium transition-colors hover:opacity-80"
+          style="border-color: #cbd5e1; color: var(--color-text);"
+        >
+          Nur notwendige
+        </button>
+        <button
+          id="cookie-accept-all"
+          class="px-4 py-2 text-sm rounded-lg font-medium text-white transition-colors hover:opacity-90"
+          style="background-color: var(--color-primary);"
+        >
+          Akzeptieren
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const COOKIE_KEY = 'cookie_consent';
+  const banner = document.getElementById('cookie-consent');
+  const acceptAll = document.getElementById('cookie-accept-all');
+  const acceptNecessary = document.getElementById('cookie-accept-necessary');
+
+  if (!localStorage.getItem(COOKIE_KEY) && banner) {
+    banner.classList.remove('hidden');
+  }
+
+  function hideBanner(value: string) {
+    localStorage.setItem(COOKIE_KEY, value);
+    banner?.classList.add('hidden');
+  }
+
+  acceptAll?.addEventListener('click', () => hideBanner('all'));
+  acceptNecessary?.addEventListener('click', () => hideBanner('necessary'));
+</script>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  rating: number;
+  text: string;
+  author: string;
+  date?: string;
+}
+
+const { rating, text, author, date } = Astro.props;
+
+const stars = '⭐'.repeat(Math.min(Math.max(Math.round(rating), 0), 5));
+---
+
+<div
+  class="rounded-xl border p-6 flex flex-col gap-3 transition-shadow hover:shadow-md"
+  style="border-color: var(--color-primary); background-color: var(--color-bg);"
+>
+  <div class="text-lg" aria-label={`${rating} von 5 Sternen`}>
+    {stars}
+  </div>
+  <p class="flex-1 text-sm leading-relaxed opacity-80">
+    &ldquo;{text}&rdquo;
+  </p>
+  <div class="flex items-center justify-between text-sm">
+    <span class="font-semibold" style="color: var(--color-primary);">{author}</span>
+    {date && <span class="opacity-50">{date}</span>}
+  </div>
+</div>

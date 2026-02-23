@@ -1,0 +1,24 @@
+---
+import site from '../data/site.json';
+---
+
+<section class="relative overflow-hidden py-24 md:py-32 px-4" style={`background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));`}>
+  <div class="max-w-4xl mx-auto text-center text-white">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" style="font-family: var(--font-heading);">
+      {site.business.name}
+    </h1>
+    <p class="text-xl md:text-2xl mb-8 opacity-90">
+      {site.business.tagline}
+    </p>
+    <p class="text-lg mb-10 max-w-2xl mx-auto opacity-80">
+      {site.business.description}
+    </p>
+    <a
+      href="#kontakt"
+      class="inline-block px-8 py-4 rounded-lg text-lg font-semibold transition-all hover:scale-105 hover:shadow-lg"
+      style={`background-color: var(--color-accent); color: var(--color-text);`}
+    >
+      Kontakt aufnehmen
+    </a>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import BookingWidget from '@components/plugins/terminbuchung/BookingWidget.astro';
+import site from '@data/site.json';
+
+// TODO: Read calLink from plugin config
+const calLink = '';
+---
+
+<Layout title={`Termin buchen - ${site.business.name}`} description={`Buchen Sie jetzt einen Termin bei ${site.business.name}.`}>
+  <Header />
+  <main>
+    <BookingWidget calLink={calLink} />
+  </main>
+</Layout>

@@ -1,0 +1,122 @@
+---
+import Layout from '@layouts/Layout.astro';
+import site from '@data/site.json';
+
+const links = [
+  {
+    label: 'Website',
+    href: '/',
+    icon: '🌐',
+  },
+  {
+    label: 'Telefon',
+    href: `tel:${site.contact.phone.replace(/\s/g, '')}`,
+    icon: '📞',
+  },
+  {
+    label: 'E-Mail',
+    href: `mailto:${site.contact.email}`,
+    icon: '✉️',
+  },
+  {
+    label: 'Standort',
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.contact.address.street}, ${site.contact.address.zip} ${site.contact.address.city}`)}`,
+    icon: '📍',
+  },
+];
+
+// Plugin cross-links (shown if those plugins are active)
+// TODO: Dynamically detect active plugins from plugin config
+const pluginLinks = [
+  {
+    label: 'Speisekarte',
+    href: '/speisekarte',
+    icon: '🍽️',
+    plugin: 'speisekarte',
+  },
+  {
+    label: 'Termin buchen',
+    href: '/termin',
+    icon: '📅',
+    plugin: 'terminbuchung',
+  },
+];
+
+const socialEntries = Object.entries(site.social).filter(([_, url]) => url);
+
+const socialIcons: Record<string, string> = {
+  facebook: '📘',
+  instagram: '📷',
+  twitter: '🐦',
+  linkedin: '💼',
+  youtube: '🎬',
+  tiktok: '🎵',
+};
+---
+
+<Layout title={`Links - ${site.business.name}`} description={`Alle wichtigen Links von ${site.business.name} auf einen Blick.`}>
+  <main
+    class="min-h-screen flex flex-col items-center px-4 py-12"
+    style="background: linear-gradient(180deg, var(--color-primary), var(--color-primary-dark));"
+  >
+    <div class="w-full max-w-md flex flex-col items-center gap-6">
+      {/* Business name and tagline */}
+      <div class="text-center text-white mb-4">
+        <h1 class="text-2xl font-bold mb-2" style="font-family: var(--font-heading);">
+          {site.business.name}
+        </h1>
+        <p class="text-sm opacity-80">{site.business.tagline}</p>
+      </div>
+
+      {/* Main links */}
+      {links.map((link) => (
+        <a
+          href={link.href}
+          target={link.href.startsWith('http') ? '_blank' : undefined}
+          rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          class="w-full flex items-center gap-3 px-6 py-4 rounded-xl text-center font-medium transition-all hover:scale-[1.02] hover:shadow-lg"
+          style="background-color: rgba(255, 255, 255, 0.95); color: var(--color-text);"
+        >
+          <span class="text-xl">{link.icon}</span>
+          <span class="flex-1">{link.label}</span>
+        </a>
+      ))}
+
+      {/* Plugin cross-links */}
+      {pluginLinks.map((link) => (
+        <a
+          href={link.href}
+          class="w-full flex items-center gap-3 px-6 py-4 rounded-xl text-center font-medium transition-all hover:scale-[1.02] hover:shadow-lg"
+          style="background-color: rgba(255, 255, 255, 0.95); color: var(--color-text);"
+        >
+          <span class="text-xl">{link.icon}</span>
+          <span class="flex-1">{link.label}</span>
+        </a>
+      ))}
+
+      {/* Social media links */}
+      {socialEntries.length > 0 && (
+        <div class="flex items-center gap-4 mt-4">
+          {socialEntries.map(([platform, url]) => (
+            <a
+              href={url as string}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center w-12 h-12 rounded-full text-xl transition-all hover:scale-110 hover:shadow-lg"
+              style="background-color: rgba(255, 255, 255, 0.9); color: var(--color-text);"
+              aria-label={platform}
+              title={platform.charAt(0).toUpperCase() + platform.slice(1)}
+            >
+              {socialIcons[platform] || '🔗'}
+            </a>
+          ))}
+        </div>
+      )}
+
+      {/* Footer */}
+      <p class="text-xs text-white/60 mt-8">
+        &copy; {new Date().getFullYear()} {site.business.name}
+      </p>
+    </div>
+  </main>
+</Layout>

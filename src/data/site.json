@@ -1,0 +1,74 @@
+{
+  "business": {
+    "name": "B-GAS Technischer Gasgeräte Kundendienst GmbH",
+    "tagline": "Ihr Spezialist für Gas, Wasser und Heizung in Wien",
+    "description": "B-GAS ist Ihr verlässlicher Partner für alle Belange rund um Gas, Wasser und Heizung in Wien. Mit jahrzehntelanger Erfahrung bieten wir professionellen Kundendienst, Wartung und Reparatur von Gasgeräten, Heizungsanlagen und Sanitärinstallationen. Unser 24-Stunden-Notdienst steht Ihnen auch außerhalb der Geschäftszeiten zur Verfügung.\n",
+    "industry": "Installateur"
+  },
+  "contact": {
+    "phone": "+43 1 202 85 56",
+    "email": "office@b-gas.at",
+    "website": "https://www.b-gas.at",
+    "address": {
+      "street": "Wagramer Straße 133",
+      "zip": "1220",
+      "city": "Wien",
+      "state": "Wien",
+      "country": "Österreich"
+    }
+  },
+  "services": [
+    {
+      "title": "Heizungswartung",
+      "description": "Regelmäßige Wartung und Inspektion Ihrer Heizungsanlage für optimale Effizienz und Sicherheit. Wir warten alle gängigen Hersteller und Modelle.\n",
+      "icon": "flame"
+    },
+    {
+      "title": "Gasgeräte-Service",
+      "description": "Fachgerechte Überprüfung, Wartung und Reparatur von Gasthermen, Gasboilern und Gasdurchlauferhitzern gemäß den gesetzlichen Vorschriften.\n",
+      "icon": "wrench"
+    },
+    {
+      "title": "Notdienst",
+      "description": "Unser 24-Stunden-Notdienst ist rund um die Uhr für Sie erreichbar. Bei Gasgeruch, Heizungsausfall oder Wasserrohrbruch sind wir schnell vor Ort.\n",
+      "icon": "phone-emergency"
+    },
+    {
+      "title": "Sanitärinstallation",
+      "description": "Professionelle Installation und Reparatur von Sanitäranlagen, Wasserleitungen und Armaturen. Von der Planung bis zur Fertigstellung.\n",
+      "icon": "droplet"
+    }
+  ],
+  "hours": {
+    "weekdays": "Mo-Fr: 07:00-17:00",
+    "saturday": "Sa: 08:00-12:00",
+    "sunday": "Notdienst: 24/7 erreichbar"
+  },
+  "social": {
+    "facebook": "",
+    "instagram": ""
+  },
+  "seo": {
+    "title": "B-GAS Wien – Gasgeräte-Service, Heizungswartung & Installateur Notdienst",
+    "description": "B-GAS GmbH in 1220 Wien: Ihr Installateur für Gasgeräte-Service, Heizungswartung, Sanitärinstallation und 24h-Notdienst. Jetzt Termin vereinbaren!",
+    "keywords": [
+      "Installateur Wien",
+      "Gasgeräte Service Wien",
+      "Heizungswartung Wien",
+      "Notdienst Installateur",
+      "Gasthermen Service",
+      "Sanitärinstallation Wien",
+      "B-GAS Wien"
+    ]
+  },
+  "legal": {
+    "companyName": "B-GAS Technischer Gasgeräte Kundendienst GmbH",
+    "owner": "Geschäftsführer",
+    "uid": "ATU00000000",
+    "firmenbuchnummer": "FN 000000a",
+    "firmengericht": "Handelsgericht Wien",
+    "gewerbe": "Gas- und Sanitärtechnik",
+    "aufsichtsbehoerde": "Magistratisches Bezirksamt des XXII. Bezirkes",
+    "kammer": "Wirtschaftskammer Wien"
+  }
+}
